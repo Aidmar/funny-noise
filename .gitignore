@@ -1,6 +1,6 @@
 # Learn more https://docs.github.com/en/get-started/getting-started-with-git/ignoring-files
 
-# dependencies
+# Dependencies
 node_modules/
 
 # Expo
@@ -9,35 +9,50 @@ dist/
 web-build/
 expo-env.d.ts
 
-# Native
+# Generated native projects.
+# `npx expo prebuild` regenerates these from app.json + the config plugins, so
+# they are build output, not source. This is also what keeps the release signing
+# passwords (written into android/gradle.properties by the signing plugin) out of
+# the repository.
+/android
+/ios
+.gradle/
+local.properties
 .kotlin/
 *.orig.*
+
+# Build artifacts
+*.apk
+*.aab
+*.ipa
+
+# Signing material — never commit any of this
+signing.config.js
 *.jks
+*.keystore
 *.p8
 *.p12
 *.key
+*.pem
 *.mobileprovision
+
+# Environment files
+.env
+.env.*
+!.env.example
 
 # Metro
 .metro-health-check*
 
-# debug
+# Logs
 npm-debug.*
 yarn-debug.*
 yarn-error.*
 
-# macOS
-.DS_Store
-*.pem
-
-# local env files
-.env*.local
-
-# typescript
+# TypeScript
 *.tsbuildinfo
 
-example
-
-# generated native folders
-/ios
-/android
+# OS cruft
+.DS_Store
+Thumbs.db
+desktop.ini
